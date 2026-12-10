@@ -123,7 +123,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/CP5PVB25CQ'
       form.reset(); auto = '';
     } catch (err) {
       const msg = 'Заявка с сайта. Имя: ' + payload.name + '. Контакт: ' + payload.contact + '. Вопрос: ' + payload.topic +
-        (payload.city ? '. Город: ' + payload.city : '') + (payload.comment ? '. ' + payload.comment : '');
+        (payload['Город'] ? '. Город: ' + payload['Город'] : '') + (payload.comment ? '. ' + payload.comment : '');
       const a = el('a', 'отправить в Telegram');
       a.href = 'https://t.me/Olena_Kova?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
       status.replaceChildren('Форма не отправилась. Текст уже готов, его можно ', a, '.');
