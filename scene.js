@@ -187,7 +187,7 @@ async function start() {
     return 5;
   }
 
-  let cur = progress(), mx = 0, my = 0, tx = 0, ty = 0, visible = true, dirty = true;
+  let cur = progress(), mx = 0, my = 0, tx = 0, ty = 0, visible = true, dirty = true, last = 0;
   addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
   new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(stage);
   new ResizeObserver(resize).observe(stage);
@@ -199,7 +199,8 @@ async function start() {
     if (reduce && !dirty) return;
     dirty = false;
     const t = reduce ? 0 : ms / 1000;
-    cur += (progress() - cur) * (reduce ? 1 : .09);
+    const dt = Math.min((ms - last) / 1000, .25); last = ms;
+    cur += (progress() - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 6));
     mx += (tx - mx) * .05; my += (ty - my) * .05;
 
     sheets.forEach((m, i) => {
@@ -211,7 +212,7 @@ async function start() {
       const lift = Math.sin(k * Math.PI) * 1.1;
       const spread = narrow ? .86 : 1;
       const sx = ((i % 3) - 1) * .012, sr = ((i % 2) ? 1 : -1) * .008 * (4 - i);
-      m.position.set(mix(L[0] * spread, sx, k), mix(L[1] + float, 0, k), mix(L[2], i * .024, k) + lift);
+      m.position.set(mix(L[0] * spread, sx, k), mix(L[1] + float, 0, k), mix(L[2] + .4, i * .024, k) + lift);
       m.rotation.set(mix(L[3], 0, k), mix(L[4] + float, 0, k), mix(L[5], sr, k));
       const s = mix(i === 4 ? .9 : .72, 1, k);
       m.scale.set(s, s, 1);
