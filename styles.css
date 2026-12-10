@@ -33,7 +33,7 @@ a{color:var(--blue);text-underline-offset:3px}
 .link{font-weight:600}
 
 /* сцена: бумаги собираются в прошитое дело */
-.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);position:relative}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
 .stage{grid-column:2;grid-row:1;position:sticky;top:var(--head);height:calc(100vh - var(--head));height:calc(100svh - var(--head));overflow:hidden;background:var(--board)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
 .stage.live canvas{opacity:1}
@@ -53,7 +53,7 @@ a{color:var(--blue);text-underline-offset:3px}
 .step{min-height:calc(100svh - var(--head));display:flex;flex-direction:column;justify-content:center;padding:48px clamp(18px,3.6vw,52px) 48px var(--pad)}
 .step h2{font-size:clamp(1.9rem,3.4vw,2.9rem);margin-bottom:20px}
 .step>p{max-width:31em}
-h1{font-size:clamp(2.5rem,5.2vw,4.9rem);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+h1{font-size:clamp(2.4rem,4.1vw,4.2rem);line-height:1.02;letter-spacing:-.035em;font-weight:800}
 .lead{margin-top:28px;font-size:clamp(1.08rem,1.4vw,1.25rem)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:34px}
 .hint{margin-top:44px;font-size:.95rem;color:var(--mute)}
@@ -155,11 +155,13 @@ footer a{margin-right:18px}
 @media (max-width:900px){
   .top nav{display:none}
   .story{display:block}
-  .stage{height:38svh;min-height:250px;z-index:5}
+  .stage{height:32svh;min-height:230px;z-index:5}
   .flat>i,.flat__sheet{width:auto;height:80%}
   .flat__sheet b{font-size:.95rem}
   .step{min-height:58svh;justify-content:flex-start;padding:32px var(--pad) 40px}
-  .step--hero{min-height:0;padding-bottom:64px}
+  .step--hero{min-height:0;padding-top:22px;padding-bottom:64px}
+  .step--hero .lead{margin-top:14px}
+  .step--hero .actions{margin-top:20px;gap:14px}
   .hint{margin-top:26px}
   .dossier,.choose__cols,.price__grid,.guide__grid,.faq__grid,.request__grid{grid-template-columns:minmax(0,1fr)}
   .inventory{box-shadow:8px 8px 0 var(--board)}
@@ -181,5 +183,5 @@ footer a{margin-right:18px}
   .hint{display:none}
 }
 @media (prefers-reduced-motion:reduce) and (max-width:900px){
-  .story .stage{position:relative;top:0;height:38svh}
+  .story .stage{position:relative;top:0;height:32svh}
 }

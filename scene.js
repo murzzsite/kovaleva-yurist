@@ -46,11 +46,11 @@ const PAGES = [
 
 // где лежат листы, пока дело не собрано: x, y, z, поворот x, y, z
 const LOOSE = [
-  [-1.35, -1.15, .1, -.2, .35, .42],
-  [1.3, -1.2, .35, .15, -.4, -.35],
-  [-1.2, 1.25, .5, .25, .3, -.22],
-  [1.35, 1.1, .2, -.15, -.35, .3],
-  [.12, .05, 1.0, .05, -.12, -.07]
+  [-.12, -.2, .3, -.08, .14, .09],
+  [1.5, -1.25, .15, .15, -.4, -.35],
+  [-1.5, 1.3, .1, .25, .3, .26],
+  [1.52, 1.22, .05, -.15, -.35, -.24],
+  [-1.55, -1.3, 0, .1, .35, -.3]
 ];
 
 async function start() {
@@ -119,22 +119,38 @@ async function start() {
     return m;
   });
 
-  // нить: три прокола слева и узел снизу
+  // прошивка: стежки через три прокола с обхватом корешка, концы под наклейкой
   const holeY = [300, 512, 724].map(v => H / 2 - v / 1024 * H);
-  const hx = -W / 2 + 46 / 724 * W;
-  const Z = .16;
-  const path = new THREE.CatmullRomCurve3([
-    [hx, holeY[0], Z - .08], [hx, holeY[0], Z], [-W / 2 - .16, (holeY[0] + holeY[1]) / 2, Z - .02],
-    [hx, holeY[1], Z], [-W / 2 - .16, (holeY[1] + holeY[2]) / 2, Z - .02], [hx, holeY[2], Z],
-    [hx, holeY[1], Z + .03], [hx, holeY[0], Z + .02], [hx, holeY[1], Z + .05], [hx, holeY[2], Z + .03],
-    [hx - .12, holeY[2] - .3, Z], [hx + .22, holeY[2] - .42, Z], [hx + .08, holeY[2] - .2, Z + .03],
-    [hx, holeY[2], Z + .04], [hx - .1, holeY[2] - .5, Z], [hx - .02, holeY[2] - .86, Z - .06]
-  ].map(v => new THREE.Vector3(...v)), false, 'centripetal');
-  const threadGeo = new THREE.TubeGeometry(path, 420, .02, 7, false);
-  const thread = new THREE.Mesh(threadGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(BLUE) }));
-  thread.renderOrder = 2;
-  table.add(thread);
-  const total = threadGeo.index.count;
+  const hx = -W / 2 + 46 / 724 * W, edge = -W / 2 - .07;
+  const Z = .135;
+  const pts = [
+    [hx, holeY[0], Z], [edge, holeY[0], Z - .03], [hx, holeY[0], Z],
+    [hx, holeY[1], Z], [edge, holeY[1], Z - .03], [hx, holeY[1], Z],
+    [hx, holeY[2], Z], [edge, holeY[2], Z - .03], [hx, holeY[2], Z],
+    [hx + .06, -H / 2 + .3, Z], [-.42, -H / 2 + .02, Z]
+  ].map(v => new THREE.Vector3(...v));
+  const parts = pts.slice(1).map((p, i) => {
+    const g = new THREE.TubeGeometry(new THREE.LineCurve3(pts[i], p), 24, .017, 7, false);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(BLUE) }));
+    table.add(m);
+    return { mesh: m, geo: g, len: pts[i].distanceTo(p), total: g.index.count };
+  });
+  const length = parts.reduce((n, p) => n + p.len, 0);
+
+  const lc = document.createElement('canvas'); lc.width = 600; lc.height = 250;
+  const lg = lc.getContext('2d');
+  lg.fillStyle = '#fff'; lg.fillRect(0, 0, 600, 250);
+  lg.strokeStyle = BLUE; lg.lineWidth = 8; lg.strokeRect(14, 14, 572, 222);
+  lg.fillStyle = INK; lg.textAlign = 'center'; lg.textBaseline = 'middle';
+  lg.font = '800 54px Literata, Georgia, serif';
+  lg.fillText('Прошито', 300, 76); lg.fillText('и пронумеровано', 300, 140);
+  lg.font = '500 38px "Golos Text", Arial, sans-serif'; lg.fillStyle = BLUE;
+  lg.fillText('5 листов', 300, 200);
+  const lt = new THREE.CanvasTexture(lc); lt.colorSpace = THREE.SRGBColorSpace; lt.anisotropy = 8;
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(1.06, .44), new THREE.MeshBasicMaterial({ map: lt, transparent: true }));
+  label.position.set(-.12, -H / 2 - .03, Z + .03);
+  label.rotation.z = -.05;
+  table.add(label);
 
   let narrow = false;
   function resize() {
@@ -204,9 +220,18 @@ async function start() {
       u.uDim.value = clamp((cur - i - 1) * .06, 0, .06);
     });
 
-    const sew = reduce ? 1 : clamp((cur - 4.55) / .45);
-    threadGeo.setDrawRange(0, Math.floor(total * sew / 3) * 3);
-    thread.visible = sew > .001;
+    const sew = reduce ? 1 : clamp((cur - 4.4) / .5);
+    let left = sew * length;
+    parts.forEach(p => {
+      const f = clamp(left / p.len);
+      p.mesh.visible = f > .001;
+      p.geo.setDrawRange(0, Math.floor(p.total * f / 3) * 3);
+      left -= p.len;
+    });
+    const glued = reduce ? 1 : ease(clamp((cur - 4.86) / .12));
+    label.visible = glued > .001;
+    label.material.opacity = glued;
+    label.scale.setScalar(1.25 - .25 * glued);
 
     const done = clamp(cur / 5);
     table.rotation.set(-.3 + done * .14 + my * .12, mix(-.14, .05, done) + mx * .18, mix(.05, -.025, done));
