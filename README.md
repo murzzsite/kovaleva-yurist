@@ -1,3 +1,3 @@
 # Юрист Елена Ковалева
 
-Лендинг: https://murzzsite.github.io/kovaleva-yurist/
+Лендинг: https://kovaleva-yurist.ru/
