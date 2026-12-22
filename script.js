@@ -120,6 +120,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/CP5PVB25CQ'
       });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       status.textContent = 'Заявка отправлена. Елена Ковалева ответит по указанному контакту.';
+      if (typeof window.ym === 'function') window.ym(115247031, 'reachGoal', 'lead');
       form.reset(); auto = '';
     } catch (err) {
       const msg = 'Заявка с сайта. Имя: ' + payload.name + '. Контакт: ' + payload.contact + '. Вопрос: ' + payload.topic +
