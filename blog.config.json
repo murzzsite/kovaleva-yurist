@@ -1,0 +1,36 @@
+{
+  "siteName": "Елена Ковалева",
+  "siteUrl": "https://kovaleva-yurist.ru",
+  "lang": "ru",
+  "repo": "murzzsite/kovaleva-yurist",
+  "ref": "CP5PVB25CQ",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Полезные статьи от Елена Ковалева",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Елена Ковалева",
+    "jobTitle": "Юрист в Москве",
+    "type": "Person"
+  },
+  "ctaTitle": "Обсудим вашу ситуацию",
+  "ctaText": "Оставьте заявку на консультацию. Первая консультация бесплатная для Москвы и Подмосковья в пределах 50 км.",
+  "ctaButton": "Оставить заявку",
+  "ctaUrl": "/#request",
+  "disclaimer": "Информация носит справочный характер. Решение по делу зависит от обстоятельств.",
+  "telegramNotify": false,
+  "cadenceDays": 3,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/uslugi.html",
+    "/voprosy.html"
+  ],
+  "indexNowKey": "484cde0f48ada8ffb092fdb7990b7cc4",
+  "previewSecret": "710807896d1f2b46",
+  "theme": {
+    "accent": "var(--mk-accent)",
+    "ink": "var(--ink)",
+    "accent-soft": "color-mix(in srgb, var(--mk-accent) 10%, #ffffff)"
+  }
+}

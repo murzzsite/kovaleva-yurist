@@ -24,6 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..800&family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="blog/blog.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"LegalService","@id":"https://kovaleva-yurist.ru/#service","name":"Юрист Елена Ковалева","url":"https://kovaleva-yurist.ru/","image":"https://kovaleva-yurist.ru/og.png","description":"Полное юридическое сопровождение дела: документы, претензия, исковое заявление, представительство в суде.","areaServed":[{"@type":"City","name":"Москва"},{"@type":"AdministrativeArea","name":"Московская область, до 50 км от Москвы"}],"sameAs":["https://t.me/Olena_Kova"],
@@ -40,6 +41,7 @@
 {"@type":"Question","name":"Что написать в первом сообщении?","acceptedAnswer":{"@type":"Answer","text":"Хватит нескольких строк: о чём спор, какая сумма или имущество на кону, какие даты уже известны и в каком городе вы живёте."}}]}
 ]}
 </script>
+<link rel="alternate" type="application/rss+xml" title="Блог" href="feed.xml">
 </head>
 <body>
 
@@ -49,7 +51,7 @@
     <a href="#folder">Ваша ситуация</a>
     <a href="#price">Стоимость</a>
     <a href="#faq">Вопросы</a>
-  </nav>
+  <!-- BLOGNAV:START --><a href="blog/">Блог</a><!-- BLOGNAV:END --></nav>
   <a class="btn btn--sm" href="#request">Записаться</a>
 </header>
 
@@ -244,6 +246,22 @@
     </form>
   </div>
 </section>
+<!-- BLOG:START -->
+<section class="b-home" id="blog">
+  <div class="container">
+    <div class="b-home__head"><div><p class="section-tag">Блог</p><h2>Полезные статьи</h2></div><a class="b-more" href="blog/">Все статьи</a></div>
+    <div class="b-grid"><article class="b-card">
+  
+  <div class="b-card__body">
+    <div class="b-meta"><span class="b-chip">Защита прав потребителей</span><time datetime="2026-12-23">23 декабря 2026</time><span>2 мин чтения</span></div>
+    <h3><a href="blog/pretenziya-prodavcu-nekachestvennogo-tovara/">Как подготовить претензию продавцу, если товар оказался некачественным</a></h3>
+    <p>Как собрать документы, сформулировать требование и направить претензию продавцу некачественного товара.</p>
+    <a class="b-more" href="blog/pretenziya-prodavcu-nekachestvennogo-tovara/">Читать статью</a>
+  </div>
+</article></div>
+  </div>
+</section>
+<!-- BLOG:END -->
 </main>
 
 <footer>

@@ -1,0 +1,31 @@
+{
+  "site": "https://kovaleva-yurist.ru",
+  "updated": "2026-12-23",
+  "awaiting": [
+    {
+      "slug": "podgotovka-k-konsultacii-yurista",
+      "path": "articles/podgotovka-k-konsultacii-yurista.md",
+      "title": "Как подготовиться к первой консультации юриста",
+      "description": "Список сведений и документов, которые помогут предметно обсудить гражданский спор на консультации.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://kovaleva-yurist.ru/blog/preview/7aa143266e8f/podgotovka-k-konsultacii-yurista/"
+    },
+    {
+      "slug": "sudebnye-rashody",
+      "path": "articles/sudebnye-rashody.md",
+      "title": "Какие расходы бывают кроме услуг юриста",
+      "description": "Госпошлина и судебные издержки в гражданском процессе. Какие документы сохранить.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://kovaleva-yurist.ru/blog/preview/2d9ff3412d2b/sudebnye-rashody/"
+    }
+  ],
+  "scheduled": [],
+  "published": [
+    {
+      "slug": "pretenziya-prodavcu-nekachestvennogo-tovara",
+      "title": "Как подготовить претензию продавцу, если товар оказался некачественным",
+      "url": "https://kovaleva-yurist.ru/blog/pretenziya-prodavcu-nekachestvennogo-tovara/",
+      "date": "2026-12-23"
+    }
+  ]
+}

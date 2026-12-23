@@ -19,7 +19,7 @@
   box.className = "ck";
   box.setAttribute("role", "region");
   box.setAttribute("aria-label", "Уведомление о файлах cookie");
-  box.innerHTML = "<p>Сайт использует технические cookie. С вашего согласия подключаем Яндекс Метрику для статистики посещений. <a href=\"privacy.html\">Подробнее</a></p><button type=\"button\">Принять</button><button type=\"button\">Отклонить</button>";
+  box.innerHTML = "<p>Сайт использует технические cookie. С вашего согласия подключаем Яндекс Метрику для статистики посещений. <a href=\"/privacy.html\">Подробнее</a></p><button type=\"button\">Принять</button><button type=\"button\">Отклонить</button>";
   box.querySelectorAll("button").forEach(function(button, index) { button.addEventListener("click", function () {
     try { localStorage.setItem(KEY, index === 0 ? "yes" : "no"); } catch (e) {}
     box.remove();
