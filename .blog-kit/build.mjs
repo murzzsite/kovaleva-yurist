@@ -168,9 +168,7 @@ ${body}
 </main>
 ${footerHtml}
 ${hasScript ? `<script src="${BASE}/script.js" defer></script>` : ''}
-${metrika}
-${fs.existsSync(path.join(ROOT, 'cookie.js')) ? `<script src="${BASE}/cookie.js" defer></script>` : ''}
-${hitScript}
+<script src="${BASE}/cookie.js" defer data-metrika data-hit></script>
 </body>
 </html>`;
 }

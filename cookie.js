@@ -1,29 +1,42 @@
+/* Unified choice for optional analytics. Existing project and counter IDs retained. */
 (function () {
-  var KEY = "kovaleva_analytics_consent", ID = 115247031;
-  function loadAnalytics() {
-    if (window.ym) return;
-    window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
-    window.ym.l = Date.now();
-    var script = document.createElement("script");
-    script.async = true;
-    script.src = "https://mc.yandex.ru/metrika/tag.js?id=" + ID;
-    document.head.appendChild(script);
-    window.ym(ID, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+  'use strict';
+  const tag = document.currentScript;
+  const hasMetrika = tag.hasAttribute('data-metrika');
+  const hasHit = tag.hasAttribute('data-hit');
+  const KEY = "kovaleva_analytics_consent", YES = "yes", NO = "no";
+  const ID = 115247031;
+  let choice, loaded = false;
+  try { choice = localStorage.getItem(KEY); } catch (_) {}
+  const policy = new URL('privacy.html', tag.src).href;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    if (hasMetrika && ID && !window.ym) {
+      window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
+      window.ym.l = Date.now();
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + ID;
+      document.head.appendChild(script);
+      window.ym(ID, 'init', {"clickmap":true,"trackLinks":true,"accurateTrackBounce":true,"webvisor":false});
+    }
+    if (hasHit) {
+      const endpoint = 'https://lead-relay.leestygpt.workers.dev/hit';
+      const body = JSON.stringify({s:"kovaleva-yurist",p:location.pathname || '/',r:document.referrer,consent:true});
+      try { if (!navigator.sendBeacon || !navigator.sendBeacon(endpoint,body)) fetch(endpoint,{method:'POST',body,keepalive:true,mode:'no-cors'}).catch(()=>{}); } catch (_) {}
+    }
   }
-  try { if (localStorage.getItem(KEY) === "yes") { loadAnalytics(); return; } if (localStorage.getItem(KEY) === "no") return; } catch (e) {}
-  var st = document.createElement("style");
-  st.textContent = ".ck{position:fixed;left:12px;bottom:12px;z-index:50;box-sizing:border-box;max-width:520px;width:calc(100% - 24px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:#141821;color:#f4f5f2;border-radius:6px;box-shadow:0 12px 30px rgba(20,24,33,.25);font:400 13.5px/1.4 'Golos Text',system-ui,sans-serif}.ck p{margin:0;flex:1}.ck a{color:#b9c8ff}.ck button{flex:0 0 auto;border:0;border-radius:3px;padding:11px 16px;background:#fcfcfa;color:#141821;font:600 14px/1 'Golos Text',system-ui,sans-serif;cursor:pointer}@media(max-width:520px){.ck{left:8px;bottom:8px;width:calc(100% - 16px);padding:8px 10px;font-size:12px;line-height:1.3}.ck button{padding:10px 12px;font-size:13px}}";
-  st.textContent += 'body:has(.ck) iframe[src*="sales-agent.ru/widget-frame/"]{translate:0 -115px}@media(max-width:520px){body:has(.ck) iframe[src*="sales-agent.ru/widget-frame/"]{translate:0 -132px}}';
-  document.head.appendChild(st);
-  var box = document.createElement("div");
-  box.className = "ck";
-  box.setAttribute("role", "region");
-  box.setAttribute("aria-label", "Уведомление о файлах cookie");
-  box.innerHTML = "<p>Сайт использует технические cookie. С вашего согласия подключаем Яндекс Метрику для статистики посещений. <a href=\"/privacy.html\">Подробнее</a></p><button type=\"button\">Принять</button><button type=\"button\">Отклонить</button>";
-  box.querySelectorAll("button").forEach(function(button, index) { button.addEventListener("click", function () {
-    try { localStorage.setItem(KEY, index === 0 ? "yes" : "no"); } catch (e) {}
-    box.remove();
-    if (index === 0) loadAnalytics();
-  }); });
-  document.body.appendChild(box);
+  const style = document.createElement('style');
+  style.textContent = ":root{--ac-color:#1d45b8}#analytics-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483640;margin:auto;max-width:760px;padding:14px 16px;background:#fff;color:#17202a;border:1px solid #d5dadf;border-radius:10px;box-shadow:0 6px 26px #0002;font:15px/1.45 system-ui,sans-serif;box-sizing:border-box}#analytics-consent p{margin:0 0 10px}#analytics-consent a{color:inherit;text-decoration:underline}#analytics-consent button,#analytics-settings{font:600 14px/1.2 system-ui,sans-serif;padding:9px 13px;border:1px solid var(--ac-color);background:#fff;color:var(--ac-color);border-radius:8px;cursor:pointer;margin:4px}#analytics-consent button[data-choice=yes]{background:var(--ac-color);color:#fff}#analytics-settings{position:fixed;bottom:9px;left:9px;z-index:10000;font-size:12px;padding:6px 8px;box-shadow:0 2px 6px #0002}#analytics-consent[hidden],#analytics-settings[hidden]{display:none!important}@media(max-width:480px){#analytics-consent{padding:10px 12px}#analytics-consent button{margin:3px}}body:has(#analytics-consent:not([hidden])) iframe[src*=\"sales-agent.ru/widget-frame/\"]{translate:0 -125px}";
+  document.head.appendChild(style);
+  const panel = document.createElement('div'); panel.id = 'analytics-consent'; panel.setAttribute('role','region');panel.setAttribute('aria-label','Выбор использования cookie');
+  const text = document.createElement('p');text.append('Мы используем необходимые cookie и локальное хранилище для работы сайта. По вашему выбору можем собирать статистику посещений. ');
+  const a=document.createElement('a');a.href=policy;a.textContent='Политика конфиденциальности';text.append(a);panel.append(text);
+  const opts=document.createElement('div');for(const [v,t] of [['yes','Принять'],['no','Только необходимые']]){const b=document.createElement('button');b.type='button';b.dataset.choice=v;b.textContent=t;opts.append(b);}panel.append(opts);
+  const settings=document.createElement('button');settings.id='analytics-settings';settings.type='button';settings.textContent='Настройки cookie';settings.setAttribute('aria-label','Изменить выбор использования cookie');
+  document.body.append(panel,settings);
+  const show=()=>{panel.hidden=false;settings.hidden=true;};const hide=()=>{panel.hidden=true;settings.hidden=false;};settings.addEventListener('click',show);
+  panel.addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.choice;if(!v)return;const previous=choice;choice=v==='yes'?YES:NO;try{localStorage.setItem(KEY,choice);}catch(_){}hide();if(v==='yes')load();else if(previous===YES&&loaded){for(const cookie of document.cookie.split(';')){const name=cookie.split('=')[0].trim();if(name.startsWith('_ym_'))document.cookie=name+'=; Max-Age=0; path=/';}location.reload();}});
+  if(choice===YES){hide();load();}else if(choice===NO)hide();else show();
 })();
