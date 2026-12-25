@@ -1,7 +1,24 @@
 {
   "site": "https://kovaleva-yurist.ru",
-  "updated": "2026-12-25",
-  "awaiting": [],
+  "updated": "2026-12-26",
+  "awaiting": [
+    {
+      "slug": "nedostatki-remonta-kvartiry-akt-i-pretenziya",
+      "path": "articles/nedostatki-remonta-kvartiry-akt-i-pretenziya.md",
+      "title": "Недостатки ремонта квартиры: что указать в акте и претензии",
+      "description": "Как зафиксировать недостатки ремонта по договору, составить список замечаний и подготовиться к разговору с подрядчиком.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://kovaleva-yurist.ru/blog/preview/327f3258378f/nedostatki-remonta-kvartiry-akt-i-pretenziya/"
+    },
+    {
+      "slug": "razdel-imushchestva-kakie-dokumenty",
+      "path": "articles/razdel-imushchestva-kakie-dokumenty.md",
+      "title": "Раздел имущества супругов: какие документы подготовить",
+      "description": "Как собрать список имущества, восстановить историю покупок и подготовить документы для консультации по разделу.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://kovaleva-yurist.ru/blog/preview/4d286d83cecc/razdel-imushchestva-kakie-dokumenty/"
+    }
+  ],
   "scheduled": [],
   "published": [
     {
