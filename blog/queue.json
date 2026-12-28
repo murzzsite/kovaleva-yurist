@@ -1,6 +1,6 @@
 {
   "site": "https://kovaleva-yurist.ru",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "awaiting": [
     {
       "slug": "nedostatki-remonta-kvartiry-akt-i-pretenziya",
@@ -9,18 +9,16 @@
       "description": "Как зафиксировать недостатки ремонта по договору, составить список замечаний и подготовиться к разговору с подрядчиком.",
       "reading_time": "2 мин чтения",
       "preview_url": "https://kovaleva-yurist.ru/blog/preview/327f3258378f/nedostatki-remonta-kvartiry-akt-i-pretenziya/"
-    },
-    {
-      "slug": "razdel-imushchestva-kakie-dokumenty",
-      "path": "articles/razdel-imushchestva-kakie-dokumenty.md",
-      "title": "Раздел имущества супругов: какие документы подготовить",
-      "description": "Как собрать список имущества, восстановить историю покупок и подготовить документы для консультации по разделу.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://kovaleva-yurist.ru/blog/preview/4d286d83cecc/razdel-imushchestva-kakie-dokumenty/"
     }
   ],
   "scheduled": [],
   "published": [
+    {
+      "slug": "razdel-imushchestva-kakie-dokumenty",
+      "title": "Раздел имущества супругов: какие документы подготовить",
+      "url": "https://kovaleva-yurist.ru/blog/razdel-imushchestva-kakie-dokumenty/",
+      "date": "2026-12-28"
+    },
     {
       "slug": "podgotovka-k-konsultacii-yurista",
       "title": "Как подготовиться к первой консультации юриста",
