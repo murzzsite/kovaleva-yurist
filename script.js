@@ -1,4 +1,27 @@
 const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/CP5PVB25CQ';
+
+// Only attribute a lead to one of this site's published checklist links.
+// Do not forward visitor-supplied query strings or store identifiers.
+function tagChecklistLead(lead) {
+  const params = new URLSearchParams(location.search);
+  const one = key => params.getAll(key).length === 1 ? params.get(key) : '';
+  if (one('utm_campaign') !== 'start27') return;
+  const labels = new Map([
+    ["max_1/channel", "MAX · Москвич Mag"],
+    ["max_2/channel", "MAX · Москвичка · Московская Афиша"],
+    ["max_3/channel", "MAX · Московский квадрат"],
+    ["max_4/channel", "MAX · ПСИХОЛОГИЯ · СЕМЬЯ · ЛЮБОВЬ"],
+    ["max_5/channel", "MAX · Психология без сладкой глазури"],
+    ["qr/offline", "QR-код"],
+    ["vk/post", "ВКонтакте"],
+    ["partner/referral", "Партнёр"],
+    ["maps/profile", "Карты"],
+    ["message/reply", "Личное сообщение"],
+    ["checklist/referral", "Памятка без метки площадки"]
+  ]);
+  const channel = labels.get(one('utm_source') + '/' + one('utm_medium'));
+  if (channel) lead['Метка источника'] = channel;
+}
 (() => {
   const $ = s => document.querySelector(s);
 
@@ -114,6 +137,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/CP5PVB25CQ'
     btn.textContent = 'Отправляем...'; status.textContent = '';
     const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 8000);
     try {
+      tagChecklistLead(payload);
       const resp = await fetch(LEAD_ENDPOINT, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload), signal: ctrl.signal
