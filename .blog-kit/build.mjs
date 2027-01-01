@@ -208,6 +208,23 @@ fs.writeFileSync(path.join(outBlog, 'blog.css'), fs.readFileSync(path.join(ROOT,
 
 const authorName = CFG.author?.name || CFG.siteName;
 const ctaUrl = fixUrl(CFG.ctaUrl || '/#contact');
+// Only published article links carry the selected topic. Preserve the shared navigation.
+const articleTopics = {
+  "razdel-imushchestva-kakie-dokumenty": "papers",
+  "podgotovka-k-konsultacii-yurista": "meeting",
+  "sudebnye-rashody": "costs",
+  "pretenziya-prodavcu-nekachestvennogo-tovara": "purchase"
+};
+function articleWithTopic(a) {
+  const page = renderArticle(a);
+  if (!Object.prototype.hasOwnProperty.call(articleTopics, a.slug)) return page;
+  const key = articleTopics[a.slug];
+  return page.replace(/<main class="blog">[\s\S]*?<\/main>/, block => block
+    .replaceAll("href=\"/#request\"", "href=\"/?topic=" + key + "#request\"")
+    .replaceAll("href=\"https://kovaleva-yurist.ru/#request\"", "href=\"https://kovaleva-yurist.ru/?topic=" + key + "#request\"")
+  );
+}
+
 const cardHtml = (a, prefix = BASE + '/') => `<article class="b-card">
   ${a.fm.image ? `<a class="b-card__img" href="${prefix}blog/${a.slug}/"><img src="${esc(prefix + a.fm.image.replace(/^\//, ''))}" alt="${esc(a.fm.image_alt || a.fm.h1 || a.fm.title)}" loading="lazy"></a>` : ''}
   <div class="b-card__body">
@@ -284,7 +301,7 @@ loadChrome();
 
 for (const a of published) {
   fs.mkdirSync(path.join(outBlog, a.slug), { recursive: true });
-  fs.writeFileSync(path.join(outBlog, a.slug, 'index.html'), renderArticle(a));
+  fs.writeFileSync(path.join(outBlog, a.slug, 'index.html'), articleWithTopic(a));
 }
 const secret = CFG.previewSecret || CFG.siteName;
 const previewToken = slug => crypto.createHash('sha1').update(slug + secret).digest('hex').slice(0, 12);
