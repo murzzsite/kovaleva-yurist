@@ -240,6 +240,8 @@ function tagChecklistLead(lead) {
         body: JSON.stringify(payload), signal: ctrl.signal
       });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const receipt = await resp.json();
+      if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
       status.textContent = 'Заявка отправлена. Елена Ковалева ответит по указанному контакту.';
       try {
         if (typeof window.ym === 'function') window.ym(115247031, 'reachGoal', 'lead');
